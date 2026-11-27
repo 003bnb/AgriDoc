@@ -50,6 +50,11 @@
             android:exported="false"
             android:label="@string/title_historique" />
 
+        <activity
+            android:name=".ui.AboutActivity"
+            android:exported="false"
+            android:label="À propos" />
+
     </application>
 
 </manifest>
