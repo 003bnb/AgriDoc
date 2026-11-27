@@ -2,14 +2,14 @@
 
 Espace de travail **exclusivement IA**. Ce dossier ne contient aucun code Android et ne remplace aucune responsabilité des autres membres (UI, caméra, Room, navigation, intégration applicative).
 
-## Périmètre
+## Périmètre V1
 
 - Cultures V1 : **manioc, tomate, maïs**.
 - Catégories : maladies, ravageurs visibles, dégâts visibles, carences nutritionnelles, plante saine, inconnu / non exploitable.
 - Contrainte : **100 % hors-ligne**, inférence TFLite sur appareil.
 - Règle : jamais de diagnostic affirmatif quand les preuves visuelles sont insuffisantes ; prévoir un mécanisme de rejet.
 
-## Contenu
+## Contenu & Documentation
 
 | Chemin | Rôle |
 |---|---|
@@ -18,6 +18,10 @@ Espace de travail **exclusivement IA**. Ce dossier ne contient aucun code Androi
 | `ai/configs/sources_v1.json` | Registre des sources vérifiées et mapping de classes proposé |
 | `ai/docs/PHASE_B_IA_ARCHITECTURE.md` | Architecture hiérarchique retenue, contrat d'entrée/sortie, règles de rejet |
 | `ai/pipeline/` | Pipeline de dataset reproductible (manifest, dédup, split anti-fuite, augmentations, labels, validation) |
+| `ai/nomenclature/agridoc_v1_classes.json` | Nomenclature proposée et statuts de faisabilité |
+| `ai/tools/audit_dataset.py` | Audit non destructif d'un dataset local : inventaire, hashes, doublons, métadonnées, classes, fuites train/validation/test |
+| `ai/tools/check_manifest.py` | Validation d'un manifeste CSV ou JSONL |
+| `ai/tests/test_audit_dataset.py` | Tests unitaires des outils d'audit |
 
 ## Frontière de livraison
 
@@ -32,6 +36,18 @@ Les artefacts binaires finaux (`.tflite`, `labels.txt`, contrat d'entrée/sortie
 - [ ] Phase E — incertitude et rejet
 - [ ] Phase F — export TensorFlow Lite : comparaison **Float32 vs INT8** (taille, latence, dégradation) — consigne confirmée, en attente
 
-## État d'exécution
+## Utilisation des outils d'audit
 
-Phases A–C livrées. **Phases D–F en attente sur décision explicite** : aucun téléchargement de dataset (CCMT brut ≈ 1,22 Go), aucune installation de dépendances ML, aucun entraînement, aucun export.
+```bash
+python -m pip install Pillow
+python -m unittest ai.tests.test_audit_dataset
+python ai/tools/audit_dataset.py --dataset-root <dataset> --nomenclature ai/nomenclature/agridoc_v1_classes.json
+python ai/tools/check_manifest.py --manifest <manifest.csv> --nomenclature ai/nomenclature/agridoc_v1_classes.json
+```
+
+## Limites
+
+- Les scripts ne valident pas la qualité agronomique d'une annotation.
+- Les labels publics ne sont pas automatiquement considérés comme validés par un agronome.
+- Les scripts ne génèrent aucun modèle et n'exécutent aucun entraînement.
+- Les dimensions, le type, la normalisation et le seuil d'entrée doivent être extraits du modèle réel.
