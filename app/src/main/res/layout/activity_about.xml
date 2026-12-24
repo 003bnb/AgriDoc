@@ -15,32 +15,79 @@
         android:paddingBottom="32dp">
 
         <!-- Top App Bar -->
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbarAbout"
+        <LinearLayout
+            android:id="@+id/topBar"
             android:layout_width="0dp"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/white"
-            app:title="À propos d'AgriDoc"
-            app:titleTextColor="@color/green_primary"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Card 1: Présentation de l'application -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:contentDescription="Logo"
+                    android:src="@drawable/ic_agridoc_logo" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/app_name"
+                    android:textColor="@color/green_primary_dark"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:contentDescription="Notifications"
+                android:src="@android:drawable/ic_dialog_info"
+                app:tint="@color/green_primary" />
+        </LinearLayout>
+
+        <!-- Header Title: À propos -->
+        <TextView
+            android:id="@+id/tvAboutTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="À propos"
+            android:textColor="@color/text_dark"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/topBar" />
+
+        <!-- Card 1: AgriDoc Presentation Banner -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardAppInfo"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginTop="16dp"
             app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp"
             app:strokeWidth="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toolbarAbout">
+            app:layout_constraintTop_toBottomOf="@id/tvAboutTitle">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -51,18 +98,27 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="🌱 Qu'est-ce qu'AgriDoc ?"
-                    android:textColor="@color/green_primary"
-                    android:textSize="18sp"
+                    android:text="AgriDoc"
+                    android:textColor="@color/green_primary_dark"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="4dp"
+                    android:text="Innover pour une agriculture durable"
+                    android:textColor="@color/green_primary"
+                    android:textSize="14sp"
+                    android:textStyle="italic" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
                     android:lineSpacingExtra="4dp"
-                    android:text="AgriDoc est une application mobile professionnelle de diagnostic des maladies des plantes par Intelligence Artificielle (Vision par ordinateur et TensorFlow Lite). \n\nNotre mission est d'apporter une solution rapide, précise et 100 % hors-ligne aux agriculteurs pour identifier les pathologies des cultures (manioc, tomate, maïs, etc.) et recommander des traitements adaptés afin de préserver les récoltes."
-                    android:textColor="@color/text_dark"
+                    android:text="AgriDoc est une application intelligente qui utilise l'intelligence artificielle pour détecter les maladies des plantes en temps réel. Elle aide les agriculteurs à protéger leurs cultures et à améliorer leurs rendements de manière 100% hors-ligne."
+                    android:textColor="@color/text_muted"
                     android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -72,8 +128,8 @@
             android:id="@+id/cardTeam"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
             android:layout_marginTop="16dp"
             app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="16dp"
@@ -92,19 +148,201 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="👥 L'Équipe de Conception"
-                    android:textColor="@color/green_primary"
+                    android:text="Notre équipe de conception"
+                    android:textColor="@color/text_dark"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
-                <TextView
+                <!-- Team members horizontal layout -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:lineSpacingExtra="6dp"
-                    android:text="• **Balawe** — Lead DevOps &amp; Architecte\n  *(Configuration Gitflow, pipeline et intégration des assets TFLite)*\n\n• **Adoum** — UI / UX &amp; Dashboard\n  *(Conception des interfaces graphiques Material 3 et navigation)*\n\n• **Moumoun** — Caméra &amp; Capture\n  *(Intégration CameraX, flux vidéo et gestion des permissions)*\n\n• **Keumeka** — Lead IA (Machine Learning)\n  *(Moteur d'inférence TFLite et spécifications des modèles)*\n\n• **Messi** — Data &amp; Inférence\n  *(Prétraitement d'images et utilitaires de calcul)*\n\n• **Sam** — Persistance &amp; QA\n  *(Base de données Room, ViewModel MVVM et tests de robustesse)*"
-                    android:textColor="@color/text_dark"
-                    android:textSize="14sp" />
+                    android:layout_marginTop="16dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <!-- Member 1 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="4dp">
+
+                        <FrameLayout
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/circle_guide_shape"
+                            android:backgroundTint="@color/green_light">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="BN"
+                                android:textColor="@color/green_primary_dark"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="center"
+                            android:text="M. NDONGO"
+                            android:textColor="@color/text_dark"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center"
+                            android:text="Full Stack"
+                            android:textColor="@color/text_muted"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                    <!-- Member 2 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="4dp">
+
+                        <FrameLayout
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/circle_guide_shape"
+                            android:backgroundTint="@color/green_light">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="AM"
+                                android:textColor="@color/green_primary_dark"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="center"
+                            android:text="Mme MFOUO"
+                            android:textColor="@color/text_dark"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center"
+                            android:text="Data Sci."
+                            android:textColor="@color/text_muted"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                    <!-- Member 3 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="4dp">
+
+                        <FrameLayout
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/circle_guide_shape"
+                            android:backgroundTint="@color/green_light">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="KT"
+                                android:textColor="@color/green_primary_dark"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="center"
+                            android:text="M. TCHOKO"
+                            android:textColor="@color/text_dark"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center"
+                            android:text="Ingénieur"
+                            android:textColor="@color/text_muted"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                    <!-- Member 4 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="4dp">
+
+                        <FrameLayout
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/circle_guide_shape"
+                            android:backgroundTint="@color/green_light">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="SB"
+                                android:textColor="@color/green_primary_dark"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="center"
+                            android:text="Mme BIKITA"
+                            android:textColor="@color/text_dark"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center"
+                            android:text="UI/UX"
+                            android:textColor="@color/text_muted"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

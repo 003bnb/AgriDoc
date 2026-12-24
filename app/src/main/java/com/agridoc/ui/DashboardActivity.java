@@ -7,7 +7,6 @@ import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.agridoc.R;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class DashboardActivity extends AppCompatActivity {
 
@@ -19,9 +18,15 @@ public class DashboardActivity extends AppCompatActivity {
         MaterialButton btnScan = findViewById(R.id.btnScan);
         View btnHistorique = findViewById(R.id.btnHistorique);
         View cardFiches = findViewById(R.id.cardFiches);
-        ImageView btnInfo = findViewById(R.id.btnInfo);
-        FloatingActionButton navCenterScan = findViewById(R.id.navCenterScan);
-        View navSettings = findViewById(R.id.navSettings);
+        View cardAbout = findViewById(R.id.cardAbout);
+        View cardSettings = findViewById(R.id.cardSettings);
+        ImageView btnNotification = findViewById(R.id.btnNotification);
+
+        // Bottom Navigation Tabs
+        View tabHome = findViewById(R.id.tabHome);
+        View tabCamera = findViewById(R.id.tabCamera);
+        View tabHistorique = findViewById(R.id.tabHistorique);
+        View tabAbout = findViewById(R.id.tabAbout);
 
         View.OnClickListener scanListener = v -> {
             Intent intent = new Intent(DashboardActivity.this, CameraActivity.class);
@@ -29,28 +34,41 @@ public class DashboardActivity extends AppCompatActivity {
         };
 
         btnScan.setOnClickListener(scanListener);
-        if (navCenterScan != null) {
-            navCenterScan.setOnClickListener(scanListener);
+        if (tabCamera != null) {
+            tabCamera.setOnClickListener(scanListener);
         }
 
-        btnHistorique.setOnClickListener(v -> {
+        View.OnClickListener historiqueListener = v -> {
             Intent intent = new Intent(DashboardActivity.this, HistoriqueActivity.class);
             startActivity(intent);
-        });
+        };
+
+        btnHistorique.setOnClickListener(historiqueListener);
+        if (tabHistorique != null) {
+            tabHistorique.setOnClickListener(historiqueListener);
+        }
 
         View.OnClickListener aboutListener = v -> {
             Intent intent = new Intent(DashboardActivity.this, AboutActivity.class);
             startActivity(intent);
         };
 
-        if (btnInfo != null) {
-            btnInfo.setOnClickListener(aboutListener);
-        }
-        if (navSettings != null) {
-            navSettings.setOnClickListener(aboutListener);
-        }
+        if (cardAbout != null) cardAbout.setOnClickListener(aboutListener);
+        if (btnNotification != null) btnNotification.setOnClickListener(aboutListener);
+        if (tabAbout != null) tabAbout.setOnClickListener(aboutListener);
+
         if (cardFiches != null) {
-            cardFiches.setOnClickListener(aboutListener);
+            cardFiches.setOnClickListener(v -> {
+                Intent intent = new Intent(DashboardActivity.this, FichesMaladiesActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        if (cardSettings != null) {
+            cardSettings.setOnClickListener(v -> {
+                Intent intent = new Intent(DashboardActivity.this, SettingsActivity.class);
+                startActivity(intent);
+            });
         }
     }
 }

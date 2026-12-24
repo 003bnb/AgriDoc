@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <!-- Database cylinder stacked disks -->
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="#2E7D32"
+      android:strokeWidth="1.6"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:pathData="M4,6c0,-1.7 3.6,-3 8,-3s8,1.3 8,3v12c0,1.7 -3.6,3 -8,3s-8,-1.3 -8,-3V6z"/>
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="#2E7D32"
+      android:strokeWidth="1.6"
+      android:strokeLineCap="round"
+      android:pathData="M4,10c0,1.7 3.6,3 8,3s8,-1.3 8,-3"/>
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="#2E7D32"
+      android:strokeWidth="1.6"
+      android:strokeLineCap="round"
+      android:pathData="M4,14c0,1.7 3.6,3 8,3s8,-1.3 8,-3"/>
+  <!-- Clock badge at bottom right -->
+  <path
+      android:fillColor="#FFFFFF"
+      android:strokeColor="#2E7D32"
+      android:strokeWidth="1.6"
+      android:pathData="M16,14a5,5 0 1,1 5,5a5,5 0 0,1 -5,-5z"/>
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="#2E7D32"
+      android:strokeWidth="1.5"
+      android:strokeLineCap="round"
+      android:pathData="M18.5,13.5v2h1.5"/>
+</vector>

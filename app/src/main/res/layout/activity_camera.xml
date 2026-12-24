@@ -8,7 +8,7 @@
     android:background="@color/black"
     tools:context=".ui.CameraActivity">
 
-    <!-- Vue de prévisualisation CameraX (PreviewView) -->
+    <!-- CameraX PreviewView -->
     <androidx.camera.view.PreviewView
         android:id="@+id/viewFinder"
         android:layout_width="0dp"
@@ -18,7 +18,20 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Top Bar with Flash and Settings Icons -->
+    <!-- Top-Left: Close / Back Button -->
+    <ImageButton
+        android:id="@+id/btnClose"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Fermer"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        app:tint="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Top-Right: Flash Button with Popup Menu Options -->
     <ImageButton
         android:id="@+id/btnFlash"
         android:layout_width="48dp"
@@ -26,107 +39,124 @@
         android:layout_margin="16dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Flash"
-        android:src="@android:drawable/ic_menu_manage"
-        app:tint="@color/white"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageButton
-        android:id="@+id/btnSettings"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_margin="16dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Settings"
-        android:src="@android:drawable/ic_menu_preferences"
+        android:src="@drawable/ic_flash"
         app:tint="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Circular Alignment Guide (Guide de cadrage) -->
+    <!-- Professional Square Framing Reticle (Center) -->
     <View
-        android:id="@+id/viewCircleGuide"
         android:layout_width="280dp"
         android:layout_height="280dp"
-        android:background="@drawable/circle_guide_shape"
+        android:background="@drawable/square_guide_shape"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.4" />
 
+    <!-- Instruction text -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Guide de cadrage"
+        android:layout_marginBottom="24dp"
+        android:background="#80000000"
+        android:paddingStart="16dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp"
+        android:text="Cadrez la feuille dans le carré"
         android:textColor="@color/white"
         android:textSize="14sp"
-        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/bottomControls"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/viewCircleGuide" />
+        app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Bottom Controls Bar -->
+    <!-- Bottom Controls Bar (Galerie, Solid White Shutter, Inverser) -->
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottomControls"
         android:layout_width="0dp"
         android:layout_height="120dp"
-        android:background="#99000000"
+        android:background="#B3000000"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <!-- Switch Camera Button (Left) -->
-        <ImageButton
-            android:id="@+id/btnSwitchCamera"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_marginStart="32dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Switch Camera"
-            android:src="@android:drawable/ic_menu_rotate"
-            app:tint="@color/white"
+        <!-- Galerie Button (Left) -->
+        <LinearLayout
+            android:id="@+id/btnGallery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="48dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Shutter Capture Button (Center) -->
-        <FrameLayout
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:contentDescription="Galerie"
+                android:src="@android:drawable/ic_menu_gallery"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Galerie"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Solid White Shutter Capture Button (Center) -->
+        <View
             android:id="@+id/btnCapturePhoto"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:background="@drawable/circle_guide_shape"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/shutter_button_shape"
             android:clickable="true"
             android:focusable="true"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <View
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:layout_gravity="center"
-                android:background="@drawable/circle_guide_shape"
-                android:backgroundTint="@color/white" />
-        </FrameLayout>
-
-        <!-- Thumbnail Preview (Right) -->
-        <ImageView
-            android:id="@+id/ivThumbnail"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_marginEnd="32dp"
-            android:scaleType="centerCrop"
-            android:background="@color/gray_medium"
-            android:contentDescription="Thumbnail"
+        <!-- Inverser / Switch Camera Button (Right) -->
+        <LinearLayout
+            android:id="@+id/btnSwitchCamera"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="48dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:contentDescription="Inverser"
+                android:src="@drawable/ic_camera_switch" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Inverser"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Layout alternatif affiché en cas de refus de la permission caméra -->
+    <!-- Permission denied layout -->
     <LinearLayout
         android:id="@+id/layoutPermissionDenied"
         android:layout_width="0dp"
