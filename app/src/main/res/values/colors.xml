@@ -17,4 +17,10 @@
 
     <color name="text_dark">#1A2E22</color>
     <color name="text_muted">#5A7363</color>
+
+    <!-- Couleurs d'état pour l'écran résultat (Adoum - Issue #05) -->
+    <color name="warning_light">#FFF4E5</color>
+    <color name="warning_dark">#8A5300</color>
+    <color name="error_light">#FDECEA</color>
+    <color name="error_dark">#B3261E</color>
 </resources>
