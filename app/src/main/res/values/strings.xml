@@ -39,4 +39,30 @@
     <string name="camera_capture_error">Erreur lors de la capture de la photo. Veuillez réessayer.</string>
     <string name="camera_instruction_hint">Cadrez la feuille au centre de l\'écran</string>
 
+    <!-- Chaînes pour le tableau de bord et l'écran résultat (Adoum - Issues #03, #04, #05) -->
+    <string name="dashboard_welcome_title">Diagnostic des maladies des plantes</string>
+    <string name="dashboard_welcome_subtitle">Photographiez une feuille et obtenez une aide au diagnostic, même sans connexion Internet.</string>
+    <string name="dashboard_disclaimer">Les résultats sont une aide au diagnostic et ne remplacent pas l\'avis d\'un technicien agricole.</string>
+    <string name="result_image_description">Photo analysée</string>
+    <string name="result_label_plante">Plante</string>
+    <string name="result_label_maladie">Maladie détectée</string>
+    <string name="result_label_confiance">Score de confiance</string>
+    <string name="result_label_conseils">Conseils de traitement</string>
+    <string name="result_banner_succes">Analyse terminée</string>
+    <string name="result_banner_incertain">Plante non reconnue avec certitude</string>
+    <string name="result_banner_erreur">Analyse impossible</string>
+    <string name="result_chargement">Analyse de l\'image en cours…</string>
+    <string name="result_confiance_format">%1$d%% de confiance</string>
+    <string name="result_valeur_absente">—</string>
+    <string name="result_erreur_image">Image non exploitable. Reprenez une photo claire de la feuille.</string>
+    <string name="result_erreur_capture">La capture a échoué. Veuillez réessayer.</string>
+    <string name="result_erreur_analyse">Erreur lors de l\'analyse de l\'image. Veuillez réessayer.</string>
+    <string name="result_conseil_reessayer">Reprenez une photo nette d\'une feuille, ou consultez un technicien agricole.</string>
+    <string name="result_conseil_non_reconnu">L\'image ne permet pas d\'identifier la maladie avec certitude. Reprenez une photo nette d\'une feuille, ou consultez un technicien agricole.</string>
+    <string name="result_disclaimer">Ce résultat est une aide au diagnostic. Consultez un technicien agricole en cas de doute.</string>
+    <string name="traitement_mildiou">• Appliquer un traitement préventif ou curatif à base de cuivre.\n• Éliminer et détruire les feuilles atteintes.\n• Éviter l\'arrosage par aspersion directe du feuillage.</string>
+    <string name="traitement_helminthosporiose">• Utiliser des variétés résistantes.\n• Pratiquer la rotation des cultures.\n• Éliminer les résidus de récolte infectés.</string>
+    <string name="traitement_plante_saine">• Le feuillage est sain et ne présente aucune trace de pathologie.\n• Poursuivre le suivi régulier, l\'apport en eau et l\'entretien préventif.</string>
+    <string name="traitement_non_disponible">Aucune recommandation validée n\'est disponible pour cette classe. Consultez un technicien agricole.</string>
+
 </resources>
